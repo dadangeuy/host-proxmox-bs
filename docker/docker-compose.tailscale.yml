@@ -1,0 +1,17 @@
+services:
+  tailscale:
+    image: docker.io/tailscale/tailscale:stable
+    env_file:
+      - ./environment/tailscale.env
+      - ./environment/${STAGE}/tailscale.env
+      - path: /etc/default/docker-compose.tailscale.env
+        required: false
+    volumes:
+      - ./storage/tailscale/tailscale-state:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    network_mode: host
+    healthcheck:
+      test: tailscale status --active
