@@ -12,9 +12,6 @@ services:
     volumes:
       - ./storage/proxmox-bs/config:/etc/proxmox-backup
       - ./storage/proxmox-bs/data:/var/lib/proxmox-backup
-    network_mode: service:tailscale
-    depends_on:
-      tailscale:
-        condition: service_healthy
+    network_mode: container:tailscale
     healthcheck:
       test: curl -I --insecure https://127.0.0.1:8007
