@@ -6,6 +6,7 @@ on:
 jobs:
   deploy:
     name: Deploy
+    environment: interserver
     runs-on: ubuntu-latest
     steps:
       - name: Connect to Tailscale
@@ -17,6 +18,6 @@ jobs:
       - name: Update proxmox-bs-2
         env:
           SSHPASS: '${{ secrets.SSH_PASSWORD }}'
-        run: sshpass -e ssh -o StrictHostKeyChecking=accept-new user@proxmox-bs-2 "bash -lc 'cd /docker/services/${{ github.event.repository.name }}/docker && make update'"
+        run: sshpass -e ssh -o StrictHostKeyChecking=accept-new ${{ vars.SSH_USERNAME }}@${{ vars.SSH_HOST }} "bash -lc 'cd /docker/services/${{ github.event.repository.name }}/docker && make update'"
 permissions:
   id-token: write
