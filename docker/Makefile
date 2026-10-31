@@ -11,7 +11,7 @@ stop:
 
 update:
 	make stop
-	git pull
+	git pull --rebase
 	docker compose pull
 	make start
 
