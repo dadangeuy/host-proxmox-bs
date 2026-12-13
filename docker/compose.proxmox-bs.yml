@@ -3,10 +3,10 @@ services:
     image: dockurr/proxmox-backup
     stop_grace_period: 2m
     env_file:
-      - ./environment/proxmox-bs.env
-      - ./environment/${STAGE}/proxmox-bs.env
-      - path: /etc/default/docker-compose.proxmox-bs.env
-        required: false
+      - ./environment/proxmox-bs.default.env
+      - ./environment/proxmox-bs.${STAGE:-default}.env
+      - ./storage/secret/proxmox-bs.default.env
+      - ./storage/secret/proxmox-bs.${STAGE:-default}.env
     tmpfs:
       - /run
     volumes:
